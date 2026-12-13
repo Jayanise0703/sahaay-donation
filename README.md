@@ -1,4 +1,4 @@
-# Sahaay: Humanitarian Relief & Dispatch Atlas (pure Java backend)
+# Sahaay: Humanitarian Relief & Dispatch Atlas 
 
 The backend is Java. The browser UI is the original React screens, unchanged; it is built once
 into static HTML/CSS/JS, and the Java server serves those files.
