@@ -1,0 +1,227 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  /* 60% Warm Parchment Canvas */
+  --ground: #f8f4ee;
+  --parchment: #f8f4ee;
+  /* 30% Crisp Structural Surfaces */
+  --surface: #ffffff;
+  --raised: #efe9e0;
+  --border: #e4ddd2;
+  --rule: #ece6dc;
+  --control: #cfc6b8;
+
+  /* Ink */
+  --text: #141210;
+  --muted: #625b52;
+  --placeholder: #999084;
+
+  /* 10% Jewel Crimson, Obsidian & Deep Forest Accent */
+  --accent: #8a1220;
+  --accent-hover: #6e0f1c;
+  --accent-soft: rgba(138, 18, 32, 0.1);
+  --accent-track: #f5d0d5;
+  --accent-ink: #8a1220;
+  --crimson: #8a1220;
+  --crimson-deep: #6e0f1c;
+
+  /* Secondary Deep Forest */
+  --sky: #163d2d;
+  --sky-soft: #e4f2eb;
+  --sky-ink: #163d2d;
+
+  /* Semantic Status */
+  --ok: #15803d;
+  --ok-soft: #dcfce7;
+  --warn: #b45309;
+  --warn-soft: #fef3c7;
+  --danger: #b91c1c;
+  --danger-soft: #fee2e2;
+}
+
+.dark {
+  --ground: #0f0f0f;
+  --parchment: #141414;
+  --surface: #18181b;
+  --raised: #222226;
+  --border: #2c2c31;
+  --rule: #242429;
+  --control: #3a3a42;
+
+  --text: #f5f2ed;
+  --muted: #a19c94;
+  --placeholder: #68645e;
+
+  --accent: #e04758;
+  --accent-hover: #f05a6b;
+  --accent-soft: rgba(224, 71, 88, 0.16);
+  --accent-track: rgba(224, 71, 88, 0.25);
+  --accent-ink: #ff9ca6;
+  --crimson: #8a1220;
+  --crimson-deep: #6e0f1c;
+
+  --sky: #34d399;
+  --sky-soft: rgba(52, 211, 153, 0.14);
+  --sky-ink: #6ee7b7;
+
+  --ok: #4ade80;
+  --ok-soft: rgba(74, 222, 128, 0.14);
+  --warn: #fbbf24;
+  --warn-soft: rgba(251, 191, 36, 0.14);
+  --danger: #f87171;
+  --danger-soft: rgba(248, 113, 113, 0.16);
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--ground);
+    color: var(--text);
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: "Fraunces", Georgia, serif;
+    text-wrap: balance;
+  }
+
+  .dark body,
+  .dark p,
+  .dark td,
+  .dark th {
+    letter-spacing: 0.008em;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Sculpted editorial panels & interactive surfaces */
+.sahaay-panel {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+}
+
+.sahaay-elevated {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  box-shadow: 0 20px 48px -24px rgba(18, 14, 10, 0.18);
+}
+
+.dark .sahaay-elevated {
+  box-shadow: 0 20px 48px -20px rgba(0, 0, 0, 0.65);
+}
+
+.sahaay-well {
+  background-color: var(--raised);
+  border-radius: 16px;
+}
+
+.sahaay-input {
+  background-color: var(--surface);
+  border: 1px solid var(--control);
+  color: var(--text);
+  border-radius: 12px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.sahaay-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.sahaay-input::placeholder {
+  color: var(--placeholder);
+}
+
+.sahaay-btn-primary {
+  background-color: var(--accent);
+  color: #ffffff;
+  border-radius: 999px;
+  font-weight: 600;
+  transition: background-color 0.2s ease, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease;
+}
+
+.dark .sahaay-btn-primary {
+  color: #ffffff;
+}
+
+.sahaay-btn-primary:hover:not(:disabled) {
+  background-color: var(--accent-hover);
+  transform: translateY(-2px);
+}
+
+.sahaay-btn-secondary {
+  background-color: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--control);
+  border-radius: 999px;
+  font-weight: 600;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.sahaay-btn-secondary:hover:not(:disabled) {
+  background-color: var(--raised);
+  transform: translateY(-1px);
+}
+
+/* Sculptural Arch Frame & Accordions */
+.sahaay-arch-mask {
+  border-radius: 600px 600px 44px 44px;
+  box-shadow: 0 40px 80px rgba(0, 0, 0, 0.42);
+}
+
+.sahaay-corridor-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  min-width: 56px;
+  min-height: 104px;
+  border: 1.5px solid #2d2d2d;
+  border-radius: 18px;
+  cursor: pointer;
+  transition: flex-grow 0.65s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.45s ease;
+}
+
+.sahaay-corridor-card.is-active {
+  border-color: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #sahaay-receipt-printable,
+  #sahaay-receipt-printable * {
+    visibility: visible;
+  }
+  #sahaay-receipt-printable {
+    position: fixed;
+    inset: 0;
+    background: #ffffff;
+    color: #121212;
+    padding: 32px;
+    border: none !important;
+    box-shadow: none !important;
+  }
+}

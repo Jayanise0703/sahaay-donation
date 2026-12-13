@@ -1,0 +1,4 @@
+db.properties
+target/
+frontend/node_modules/
+frontend/dist/
